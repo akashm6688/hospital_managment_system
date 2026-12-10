@@ -1,75 +1,119 @@
 # Hospital Bed Management System (MVP)
 
-A simple Hospital Bed Management System built with **React (Vite)** and **Supabase PostgreSQL**.
+A React + Vite web application for managing hospital bed availability and patient allocation. The project uses Supabase PostgreSQL for persistent bed records.
+
+**Student:** Akash M  
+**SRN:** R26EH801
+
+## Project Description
+
+The Hospital Bed Management System provides a central dashboard for hospital staff to monitor ward capacity, view bed records, and perform common bed-management operations. It helps staff identify available beds and maintain bed status information.
+
+## Technologies Used
+
+- React 19
+- JavaScript (ES modules) and JSX
+- Vite 8
+- CSS
+- Supabase JavaScript client
+- Supabase PostgreSQL database
+- lucide-react icons
 
 ## Features
 
-- **Dashboard Statistics**: Live Total, Available, Occupied, and Reserved bed counts plus overall bed occupancy percentage.
-- **Bed Management Table**: View all beds with color-coded status badges (`Available` green, `Occupied` red, `Reserved` blue).
-- **Search & Filters**: Search by bed number or patient name, and filter by ward or status.
-- **Bed Operations**:
-  - **Add Bed**: Create a new bed in General Ward, ICU, Emergency, or Pediatrics (handles duplicate bed numbers).
-  - **Allocate Bed**: Assign a patient to an available bed and mark it as `occupied`.
-  - **Reserve Bed**: Reserve an available bed with an optional patient name.
-  - **Release Bed**: Clear patient name and mark bed `available` again.
-  - **Delete Bed**: Delete non-occupied beds (`occupied` beds cannot be deleted).
+- Dashboard totals for total, available, occupied, and reserved beds
+- Overall bed occupancy percentage
+- Bed table with status indicators
+- Search by bed number or patient name
+- Filters by ward and bed status
+- Add beds in General Ward, ICU, Emergency, or Pediatrics
+- Allocate a patient to an available bed
+- Reserve an available bed with an optional patient name
+- Release an occupied bed and clear the patient name
+- Delete non-occupied beds; occupied beds cannot be deleted
+- Duplicate bed-number validation
+- Refresh bed records from Supabase
 
 ## Project Structure
 
 ```text
-src/
-├── components/
-│   ├── Sidebar.jsx
-│   ├── StatCard.jsx
-│   ├── BedTable.jsx
-│   └── BedModal.jsx
-├── lib/
-│   └── supabase.js
-├── App.jsx
-├── main.jsx
-└── index.css
+hospital_managment_system/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── BedModal.jsx
+│   │   ├── BedTable.jsx
+│   │   ├── Sidebar.jsx
+│   │   └── StatCard.jsx
+│   ├── lib/
+│   │   └── supabase.js
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .env.example
+├── index.html
+├── package.json
+├── supabase.sql
+└── vite.config.js
 ```
 
-## Setup Instructions
+## Setup and Execution Instructions
 
-### 1. Install Dependencies
+### 1. Requirements
+
+- Node.js (LTS version recommended)
+- npm
+- A Supabase project
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/akashm6688/hospital_managment_system.git
+cd hospital_managment_system
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Set Up Supabase Database
+### 4. Configure Supabase
 
-1. Create a project in [Supabase](https://supabase.com/).
-2. Open the **SQL Editor** in your Supabase Dashboard.
-3. Run the queries in [`supabase.sql`](./supabase.sql) to create the `beds` table and insert 15 sample records:
-
-```sql
-CREATE TABLE beds (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    bed_number VARCHAR(20) UNIQUE NOT NULL,
-    ward VARCHAR(50) NOT NULL,
-    status VARCHAR(20) DEFAULT 'available',
-    patient_name VARCHAR(100),
-    updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-```
-
-*(Note: If Row Level Security (RLS) is enabled on your `beds` table in Supabase, disable RLS on `beds` or add a permissive policy for this MVP so the frontend can read and update rows directly.)*
-
-### 3. Configure Environment Variables
-
-Copy `.env.example` to `.env` (or edit `.env`) and fill in your Supabase Project URL and **anon / publishable** key (found under **Project Settings → API**):
+1. Create a project in Supabase.
+2. Open the Supabase SQL Editor.
+3. Run the SQL statements in [supabase.sql](./supabase.sql). This creates the `beds` table and inserts 15 sample bed records.
+4. Copy `.env.example` to a new file named `.env`.
+5. Set the Supabase project URL and anon/publishable key in `.env`:
 
 ```env
 VITE_SUPABASE_URL=https://your-project-id.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-> Never use the Supabase `service_role` key in frontend code.
+Use the anon/publishable key intended for client applications. **Never place a Supabase service_role key in frontend code or commit private credentials.**
 
-### 4. Run the App
+### 5. Start the development server
 
 ```bash
 npm run dev
 ```
+
+Open the local URL printed by Vite (usually `http://localhost:5173`).
+
+### 6. Create a production build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Bed Statuses and Wards
+
+- **Statuses:** `available`, `occupied`, `reserved`
+- **Wards:** General Ward, ICU, Emergency, Pediatrics
+- **Sample data:** 15 bed records are inserted by `supabase.sql`
+
+## Notes
+
+This is an academic MVP. Configure appropriate Supabase Row Level Security policies and authentication before exposing real patient information or using the system in a live hospital. Do not use real patient data in a public demonstration repository.
